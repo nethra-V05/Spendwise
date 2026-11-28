@@ -1,6 +1,6 @@
 function Reports(){
     return (
-        <div>Reports</div>
+        <div>Reports.</div>
     );
 }
 export default Reports
