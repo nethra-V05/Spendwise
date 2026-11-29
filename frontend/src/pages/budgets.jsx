@@ -5,7 +5,7 @@ function Budget() {
   const {register,handleSubmit,formState: { errors },} = useForm();
   const onSubmit = (data) => {
     console.log(data);
-    alert("Budget created successfully!");
+    alert("Budget created successfully!!");
   };
 
   return (
