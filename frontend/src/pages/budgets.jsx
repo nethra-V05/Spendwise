@@ -5,7 +5,7 @@ function Budget() {
   const {register,handleSubmit,formState: { errors },} = useForm();
   const onSubmit = (data) => {
     console.log(data);
-    alert("Budget created successfully!!");
+    alert("Budget created successfully!!!");
   };
 
   return (
@@ -22,7 +22,7 @@ function Budget() {
           {...register("category", { required: "Select a category" })}
           className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"
         >
-          <option value="">Select category</option>
+          <option value="">Select category.</option>
           <option value="Food">Food</option>
           <option value="Transport">Transport</option>
           <option value="Shopping">Shopping</option>
