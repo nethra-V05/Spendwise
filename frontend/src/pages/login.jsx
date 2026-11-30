@@ -1,48 +1,61 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
-import { loginschema } from "../components/formschema/loginschema";
+import { useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom';
+import API from "../components/api"
+import { email } from 'zod';
+
+
 
 function Login() {
-  const navigate=useNavigate();
-  const{register,handleSubmit,formState:{errors}}=useForm({
-    resolver:zodResolver(loginschema)
+  //const [email, setEmail] = useState(" ")
+  //const [pass,setPass] = useState(" ")
+  const location=useLocation();
+  const [logindata,setLogindata]=useState({
+    email:" ",
+    password:" "
   })
-  function onSubmit(data){
-    console.log(data)
-    alert("login successfully")
-    navigate("/dashboard",{
-      state:data
-    })
+  //const location=useLocation();
+  const navigate=useNavigate();
+
+  function handlechange(e){
+    e.preventDefault();
+    setLogindata({
+      ...logindata,
+      [e.target.name]:e.target.value
+  })
+
   }
-  return ( 
+  const formsubmit=async(event)=>{
+    event.preventDefault();
+  try{
+            const response=await API.post("/user/login",logindata)
+            if(response.data.success===true){
+               alert("login successful!")
+               navigate("/dashboard",{state:response.data.message})
+            }
+        }catch(error){
+        console.log(error)
+    }
+    } 
+  return(
+  <div className="h-screen bg-white-100 flex justify-center items-center">
+    {/*}
     <div>
-    <div className="h-screen bg-gray-100 flex justify-center items-center p-4">
-    <form onSubmit={handleSubmit(onSubmit)}className="bg-white p-8  rounded-lg shadow-md w-80 flex flex-col gap-3">
-         <h1 className="font-bold text-center">
-            LOGIN
-          </h1>
-         <input type="text" placeholder="Enter your name:" {...register("name")}
-         className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
-          <p className="text-red-500 text-sm">{errors.name?.message}</p>
-
-          <input type="email" placeholder="Enter your email:" {...register("email")}
-        className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
-          <p className="text-red-500 text-sm">{errors.email?.message}</p>
-
-          <input type="password" placeholder="Enter your password." {...register("password")}
-         className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
-          <p className="text-red-500 text-sm">{errors.password?.message}</p>
-
-          <input type="number" placeholder="Enter your age." {...register("age")}
-        className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
-          <p className="text-red-500 text-sm">{errors.age?.message}</p>
-
-          <button type="submit" className="bg-blue-500 text-black p-2 rounded hover:big-green-700 font-semibold">Submit</button>
-      </form>
-      </div>
-      </div>
-   );
+      <input type="email" placeholder="Enter your email" required value={email} onChange={(e)=>setEmail(e.target.value)}></input>
+      <input type="password" placeholder="Enter your password" required value={pass} onChange={(e)=>setPass(e.target.value)}></input>
+      <button type="submit" onClick={console.log(name,email,pass)}>Submit</button>
+      <button type="submit" onClick={()=>print()}>Submit</button>
+    </div>
+    */}
+    <form onSubmit={formsubmit}className="bg-white p-2 rounded-lg shadow-md w-80 flex flex-col gap-3">
+      <h1 className="font-bold text-center">LOGIN</h1>
+      <input type="email" placeholder="Enter your email" required name="email" onChange={handlechange}
+      className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
+      <input type="password" placeholder="Enter your password" required name="password" onChange={handlechange}
+     className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
+      <button type="submit" className="bg-blue-500 text-black p-2 rounded hover:bg-green-700 font-semibold">Submit</button>
+    </form>
+  </div>
+  )
 }
 
-export default Login;
+export default Login
