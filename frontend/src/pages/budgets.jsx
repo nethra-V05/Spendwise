@@ -1,10 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 
 function Budget() {
-  const {register,handleSubmit,formState: { errors },} = useForm();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+
+const [createdBudget, setCreatedBudget] = useState([]);
+
   const onSubmit = (data) => {
     console.log(data);
+    setCreatedBudget([...createdBudget, data]);
     alert("Budget created successfully!!!");
   };
 
@@ -37,22 +45,47 @@ function Budget() {
           {errors.category?.message}
         </p>
 
-        <input type="number"placeholder="Enter budget amount"{...register("amount", { required: "Amount is required" })}
-          className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
+        <input
+          type="number"
+          placeholder="Enter budget amount"
+          {...register("amount", { required: "Amount is required" })}
+          className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"
+        />
+
         <p className="text-red-500 text-sm">
           {errors.amount?.message}
         </p>
 
-        <input type="month"{...register("month", { required: "Month is required" })}
-          className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
+        <input
+          type="month"
+          {...register("month", { required: "Month is required" })}
+          className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"
+        />
+
         <p className="text-red-500 text-sm">
           {errors.month?.message}
         </p>
 
-        <button type="submit"className="bg-blue-500 text-white p-2 rounded hover:bg-green-700 font-semibold">
+        <button
+          type="submit"
+          className="bg-blue-500 text-white p-2 rounded hover:bg-green-700 font-semibold"
+        >
           Create Budget
         </button>
       </form>
+{createdBudget.map((budget, index) => (
+  <div key={index} className="bg-white p-5 rounded-lg shadow-md ml-5 mt-3">
+    <h2 className="font-bold text-xl mb-3">
+      Created Budget
+    </h2>
+
+    <p>Category: {budget.category}</p>
+
+    <p>Amount: ₹{budget.amount}</p>
+
+    <p>Month: {budget.month}</p>
+  </div>
+))}
     </div>
   );
 }

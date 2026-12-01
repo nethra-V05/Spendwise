@@ -13,6 +13,10 @@ function Login() {
     email:" ",
     password:" "
   })
+  const[registerdata,setregisterdata]=useState({
+    email:" ",
+    password:" "
+  })
   //const location=useLocation();
   const navigate=useNavigate();
 

@@ -9,6 +9,7 @@ import Dashboard from './pages/dashboard'
 import Reports from './pages/reports'
 import Transactions from './pages/transactions'
 import {BrowserRouter, Routes, Route} from 'react-router-dom'
+import Register from './pages/register'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -17,6 +18,7 @@ function App() {
   <BrowserRouter>
   <Routes>
     <Route path ="/login" element={<Login/>}/>
+    <Route path ="/register" element={<Register/>}/>
     <Route path ="/budgets" element={<Budgets/>}/>
     <Route path ="/dashboard" element={<Dashboard/>}/>
     <Route path ="/reports" element={<Reports/>}/>

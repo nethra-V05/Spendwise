@@ -1,53 +1,73 @@
-import React from "react";
-function Dashboard(){
+import { Link } from "react-router-dom";
 
+function Dashboard() {
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
+    <div className="flex min-h-screen bg-gray-100">
 
-      <h1 className="text-2xl font-bold mb-6">
-        SpendWise Dashboard
-      </h1>
-      <div className="grid grid-cols-2 gap-4 mb-6">
+      {/* Sidebar */}
+      <div className="w-60 bg-white p-6 shadow">
 
-        <div className="bg-white p-4">
-          <h2 className="text-gray-500">Total Income</h2>
-          <p className="font-bold text-green-500">₹25,000</p>
-        </div>
+        <h1 className="mb-8 text-2xl font-bold text-green-600">
+          SpendWise
+        </h1>
 
-        <div className="bg-white p-4">
-          <h2 className="text-gray-500">Total Expenses</h2>
-          <p className="font-bold text-red-500">₹10,500</p>
-        </div>
+        <nav className="space-y-4">
+          <Link to="/dashboard" className="block rounded bg-green-100 p-3">
+            Dashboard
+          </Link>
 
-        <div className="bg-white p-4">
-          <h2 className="text-gray-500">Balance</h2>
-          <p className="font-bold">₹12,500</p>
-        </div>
+          <Link to="/transactions" className="block p-3 hover:bg-gray-100 rounded">
+            Transactions
+          </Link>
 
-        <div className="bg-white p-4 ">
-          <h2 className="text-gray-500">Budget Remaining</h2>
-          <p className="font-bold text-blue-500">₹2,500</p>
-        </div>
+          <Link to="/budgets" className="block p-3 hover:bg-gray-100 rounded">
+            Budget
+          </Link>
+
+          <Link to="/reports" className="block p-3 hover:bg-gray-100 rounded">
+            Reports
+          </Link>
+        </nav>
 
       </div>
 
-      <div className="bg-white p-5 rounded-lg shadow">
-        <h2 className="text-lg font-bold mb-3">
-          Notifications
-        </h2>
+      {/* Main Dashboard */}
+      <div className="flex-1 p-8">
 
-        <p className="text-yellow-600">
-           Shopping budget is almost exceeded!
-        </p>
+        {/* Header */}
+        <div className="mb-8 flex justify-between">
+          <div>
+            <h2 className="text-2xl font-bold">Dashboard</h2>
+            <p className="text-gray-500">Welcome back!</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-6">
 
-        <p className="text-green-600 mt-2">
-           You are within your monthly budget.
-        </p>
+          <div className="rounded-xl bg-white p-6 shadow">
+            <h3 className="text-gray-500">Total Income</h3>
+            <p className="mt-2 text-2xl font-bold text-green-600">
+              ₹25,000
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-white p-6 shadow">
+            <h3 className="text-gray-500">Total Expenses</h3>
+            <p className="mt-2 text-2xl font-bold text-red-500">
+              ₹10,000
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-white p-6 shadow">
+            <h3 className="text-gray-500">Balance</h3>
+            <p className="mt-2 text-2xl font-bold text-blue-600">
+              ₹15,000
+            </p>
+          </div>
+
+        </div>
       </div>
-
     </div>
   );
 }
-
 
 export default Dashboard;
