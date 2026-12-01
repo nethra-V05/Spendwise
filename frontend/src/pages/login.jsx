@@ -29,7 +29,7 @@ function Login() {
   try{
             const response=await API.post("/user/login",logindata)
             if(response.data.success===true){
-               alert("login successful!")
+               alert("login successful!!")
                navigate("/dashboard",{state:response.data.message})
             }
         }catch(error){
