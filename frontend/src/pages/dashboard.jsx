@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 function Dashboard() {
   return (
     <div className="flex min-h-screen bg-gray-100">
-
-      {/* Sidebar */}
       <div className="w-60 bg-white p-6 shadow">
 
         <h1 className="mb-8 text-2xl font-bold text-green-600">
@@ -30,11 +28,7 @@ function Dashboard() {
         </nav>
 
       </div>
-
-      {/* Main Dashboard */}
       <div className="flex-1 p-8">
-
-        {/* Header */}
         <div className="mb-8 flex justify-between">
           <div>
             <h2 className="text-2xl font-bold">Dashboard</h2>
