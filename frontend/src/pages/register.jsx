@@ -12,16 +12,16 @@ function Register() {
     const onSubmit1=async(data)=>{
         console.log(data)
         try{
-            const response=await API.post("/users/register",data)
+            console.log(data)
+            const response=await API.post("/api/users/register",data);
+            console.log(response)
             if(response.data.success==true){
-               alert("Registration successful!!")
+               alert("Registration successful!")
                navigate("/login")
-            }else{
-                console.log(response.data)
             }
         
         }catch(error){
-            console.log(error.response.data)
+            console.log(error.message)
         }
     } 
     

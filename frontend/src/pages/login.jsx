@@ -31,8 +31,9 @@ function Login() {
   const formsubmit=async(event)=>{
     event.preventDefault();
   try{
-            const response=await API.post("/user/login",logindata)
+            const response=await API.post("/users/login", logindata);
             if(response.data.success===true){
+              localStorage.setItem("token",response.data.token)
                alert("login successful!!")
                navigate("/dashboard",{state:response.data.message})
             }
@@ -56,7 +57,7 @@ function Login() {
       className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
       <input type="password" placeholder="Enter your password" required name="password" onChange={handlechange}
      className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
-      <button type="submit" className="bg-blue-500 text-black p-2 rounded hover:bg-green-700 font-semibold">Submit</button>
+      <button type="submit" className="bg-blue-500 text-black p-2 rounded hover:bg-green-700 font-semibold">LOGIN</button>
     </form>
   </div>
   )
