@@ -8,7 +8,7 @@ const loginUser = async(req,res)=>{
         if(!email){
             return res.status(400).json({
                 success:false,
-                message:"No email Exsit"
+                message:"No email Exsit!"
             });
         }
     const validpassword = await bcrypt.compare(password,user.password)

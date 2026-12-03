@@ -30,7 +30,7 @@ const [createdBudget, setCreatedBudget] = useState([]);
           {...register("category", { required: "Select a category" })}
           className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"
         >
-          <option value="">Select category.</option>
+          <option value="">Select category!</option>
           <option value="Food">Food</option>
           <option value="Transport">Transport</option>
           <option value="Shopping">Shopping</option>
