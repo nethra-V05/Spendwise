@@ -31,7 +31,7 @@ const [createdBudget, setCreatedBudget] = useState([]);
           className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"
         >
           <option value="">Select category!</option>
-          <option value="Food">Food</option>
+          <option value="Food">Food.</option>
           <option value="Transport">Transport</option>
           <option value="Shopping">Shopping</option>
           <option value="Education">Education</option>
