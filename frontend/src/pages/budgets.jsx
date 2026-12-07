@@ -2,11 +2,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 
 function Budget() {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm();
+  const { register, handleSubmit, formState: { errors }, } = useForm();
 
 const [createdBudget, setCreatedBudget] = useState([]);
 
@@ -28,8 +24,7 @@ const [createdBudget, setCreatedBudget] = useState([]);
 
         <select
           {...register("category", { required: "Select a category" })}
-          className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"
-        >
+          className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400" >
           <option value="">Select category!</option>
           <option value="Food">Food.</option>
           <option value="Transport">Transport</option>
