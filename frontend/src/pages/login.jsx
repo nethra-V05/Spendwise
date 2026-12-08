@@ -7,7 +7,7 @@ function Login() {
 
   const location=useLocation();
   const [logindata,setLogindata]=useState({
-    Email:" ",
+    email:" ",
     password:" "
   })
   const navigate=useNavigate();
@@ -43,7 +43,7 @@ function Login() {
   <div className="h-screen bg-white-100 flex justify-center items-center">
     <form onSubmit={formsubmit}className="bg-white p-2 rounded-lg shadow-md w-80 flex flex-col gap-3">
       <h1 className="font-bold text-center">LOGIN</h1>
-      <input type="Email" placeholder="Enter your Email" required name="Email" onChange={handlechange}
+      <input type="email" placeholder="Enter your Email" required name="email" onChange={handlechange}
       className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
       <input type="password" placeholder="Enter your password" required name="password" onChange={handlechange}
      className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400"/>
