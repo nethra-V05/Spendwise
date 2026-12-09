@@ -1,5 +1,6 @@
+const bcrypt = require("bcrypt")
+const jwt=require("jsonwebtoken")
 const { PutObjectCommand, GetObjectCommand } = require("@aws-sdk/client-s3")
-const user = require("../models/user")
 const User = require("../models/user")
 const s3 = require("../config/s3")
 const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
@@ -20,21 +21,31 @@ const getusers=async(req,res)=>{
         })
     }
 }
-const getuserbyId=async(req,res)=>{
-    try{
-        const users=await User.find().select("-password")
+const getuserbyId = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id)
+            .select("-password");
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
         res.status(200).json({
-            success:true,
-            message:"data fetched",
-            data:users
-        })
-    }catch(error){
+            success: true,
+            message: "User fetched successfully",
+            data: user
+        });
+
+    } catch (error) {
         res.status(500).json({
-            success:false,
-            message:error.message
-        })
+            success: false,
+            message: error.message
+        });
     }
-}
+};
 
 const updateuserprofile=async(req,res,next)=>{
     try{
@@ -84,7 +95,7 @@ const updateuserprofile=async(req,res,next)=>{
         next(error)
     }
 }
-const uploadProfilePhoto = async (req,res)=>{
+const uploadProfilePhoto = async (req,res,next)=>{
     try{
         if(!req.file){
             return res.status(400).json({

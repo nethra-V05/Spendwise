@@ -1,10 +1,9 @@
 const express = require("express")
 const router = express.Router();
 
-const {getusers,getuserbyId} = require("../controller/authcontroller");
 const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
-const { updateuserprofile, uploadProfilePhoto, getProfilePhoto } = require("../controller/userController");
+const { getusers,getuserbyId,updateuserprofile, uploadProfilePhoto, getProfilePhoto } = require("../controller/userController");
 const upload = require("../middleware/uploadimagemiddleware");
 
 
