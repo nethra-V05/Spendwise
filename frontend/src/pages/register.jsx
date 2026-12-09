@@ -17,7 +17,7 @@ function Register() {
             console.log(response)
             if(response.data.success==true){
                alert("Registration successful!")
-               navigate("/login")
+               navigate("/")
             }
         
         }catch(error){
