@@ -12,7 +12,8 @@ const errorhandlingmiddleware=require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
 const app=express()
 const allowedorigin = [
-    "http://localhost:5174"
+    "http://localhost:5174",
+    "https://spendwise-liard-three.vercel.app"
 ]
 const corsOptions={
     origin:function(origin,callback){

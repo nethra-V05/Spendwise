@@ -45,7 +45,7 @@ function Register() {
             className="border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-black-400 mb-3"/>
             <p className="text-red-500 text-sm">
                 {errors.age?.message}</p>
-            <button type="submit" className="bg-blue-500 text-black p-2 rounded hover:bg-green-700 font-semibold">Button</button>
+            <button type="submit" className="bg-blue-500 text-black p-2 rounded hover:bg-green-700 font-semibold">Register</button>
         </form>
         </div>
     );
