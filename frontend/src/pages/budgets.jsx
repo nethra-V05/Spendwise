@@ -31,7 +31,7 @@ const [createdBudget, setCreatedBudget] = useState([]);
           <option value="Shopping">Shopping</option>
           <option value="Education">Education</option>
           <option value="Entertainment">Entertainment</option>
-          <option value="Healthcare">Healthcare</option>
+          <option value="Healthcaree">Healthcare</option>
           <option value="Bills">Bills</option>
           <option value="Others">Others</option>
         </select>

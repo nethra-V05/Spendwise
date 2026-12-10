@@ -3,7 +3,7 @@ const router = express.Router();
 
 const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
-const { getusers,getuserbyId,updateuserprofile, uploadProfilePhoto, getProfilePhoto } = require("../controller/userController");
+const { getusers,getuserbyId,updateuserprofile, uploadProfilePhoto, getProfilePhoto } = require("../controller/usercontroller");
 const upload = require("../middleware/uploadimagemiddleware");
 
 
