@@ -6,7 +6,6 @@ import './App.css'
 import Login from './pages/login'
 import Budgets from './pages/budgets'
 import Dashboard from './pages/dashboard'
-import Reports from './pages/reports'
 import Transactions from './pages/transactions'
 import {BrowserRouter, Routes, Route} from 'react-router-dom'
 import Register from './pages/register'
@@ -25,7 +24,6 @@ function App() {
     <Route path ="/register" element={<Register/>}/>
     <Route path ="/budgets" element={<Budgets/>}/>
     <Route path ="/dashboard" element={<Dashboard/>}/>
-    <Route path ="/reports" element={<Reports/>}/>
     <Route path ="/transactions" element={<Transactions/>}/>
     <Route path ="/admin" element={<Admin/>}>
            <Route path ="adminlogin" element={<AdminLogin/>}/>

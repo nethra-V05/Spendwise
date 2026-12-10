@@ -8,12 +8,13 @@ connectDB()
 
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
+const transactionRoutes = require("./routes/transactionRoutes")
 const errorhandlingmiddleware=require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
 const app=express()
 const allowedorigin = [
     "http://localhost:5174",
-    "https://spendwise-liard-three.vercel.app"
+    
 ]
 const corsOptions={
     origin:function(origin,callback){
@@ -34,6 +35,7 @@ app.use(express.json())
 app.use(limiter)
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/transactions",transactionRoutes);
 app.use(errorhandlingmiddleware);
 app.listen(5000,()=>{
     console.log("Surever running on port 5000")
